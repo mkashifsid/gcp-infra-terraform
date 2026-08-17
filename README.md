@@ -1,7 +1,7 @@
-# infra-terraform
+# gcp-infra-terraform
 
 Terraform for the GKE + Cloud SQL + networking + CI/CD identity plumbing.
-Deploys are handled by the separate `app-code` repo — this repo never
+Deploys are handled by the separate `gcp-app` repo — this repo never
 touches Deployments/Services/Ingress.
 
 ## Repo layout
@@ -52,7 +52,7 @@ terraform output artifact_registry_repo
 ## Create the GitHub repo and push
 
 ```bash
-gh repo create YOUR_GH_ORG/infra-terraform --private --source=. --push
+gh repo create YOUR_GH_ORG/gcp-infra-terraform --private --source=. --push
 # or manually: git init, git remote add origin, git push
 ```
 
@@ -77,5 +77,5 @@ Every PR against `main` gets a `terraform plan` posted as a comment.
 Merging to `main` triggers `terraform apply` (after the approval gate).
 No more local applies needed — the repo is now the source of truth.
 
-The `app-code` repo consumes `artifact_registry_repo` and the `app_ci`
+The `gcp-app` repo consumes `artifact_registry_repo` and the `app_ci`
 service account created here — see that repo's README for its own secrets.

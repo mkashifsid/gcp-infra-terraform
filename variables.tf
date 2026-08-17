@@ -83,5 +83,5 @@ variable "infra_repo_name" {
 variable "app_repo_name" {
   description = "Name of the application code repo on GitHub"
   type        = string
-  default     = "app-code"
+  default     = "gcp-app"
 }
