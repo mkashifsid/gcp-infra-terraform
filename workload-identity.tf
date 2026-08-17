@@ -32,7 +32,7 @@ resource "google_iam_workload_identity_pool_provider" "github" {
 
 resource "google_service_account" "infra_ci" {
   account_id   = "infra-ci"
-  display_name = "GitHub Actions - infra-terraform repo"
+  display_name = "GitHub Actions - gcp-infra-terraform repo"
 }
 
 resource "google_project_iam_member" "infra_ci_editor" {
@@ -58,7 +58,7 @@ resource "google_service_account_iam_member" "infra_ci_wif_binding" {
 
 resource "google_service_account" "app_ci" {
   account_id   = "app-ci"
-  display_name = "GitHub Actions - app-code repo"
+  display_name = "GitHub Actions - gcp-app repo"
 }
 
 resource "google_project_iam_member" "app_ci_artifact_writer" {

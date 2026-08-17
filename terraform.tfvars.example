@@ -2,8 +2,8 @@ project_id = "your-gcp-project-id"
 region     = "us-central1"
 zone       = "us-central1-a"
 github_org = "your-github-username-or-org"
-# infra_repo_name = "infra-terraform"  # defaults shown
-# app_repo_name   = "app-code"
+# infra_repo_name = "gcp-infra-terraform"  # defaults shown
+# app_repo_name   = "gcp-app"
 
 # Keep defaults as-is for a cheap sandbox, or override:
 # node_machine_type = "e2-small"
