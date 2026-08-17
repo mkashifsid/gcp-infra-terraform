@@ -36,7 +36,7 @@ variable "node_min_count" {
 variable "node_max_count" {
   description = "Maximum nodes in the autoscaling node pool"
   type        = number
-  default     = 3
+  default     = 4
 }
 
 variable "use_spot_nodes" {
