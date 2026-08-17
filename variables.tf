@@ -77,7 +77,7 @@ variable "github_org" {
 variable "infra_repo_name" {
   description = "Name of the infra Terraform repo on GitHub"
   type        = string
-  default     = "infra-terraform"
+  default     = "gcp-infra-terraform"
 }
 
 variable "app_repo_name" {
