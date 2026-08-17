@@ -1,0 +1,15 @@
+project_id = "your-gcp-project-id"
+region     = "us-central1"
+zone       = "us-central1-a"
+github_org = "your-github-username-or-org"
+# infra_repo_name = "infra-terraform"  # defaults shown
+# app_repo_name   = "app-code"
+
+# Keep defaults as-is for a cheap sandbox, or override:
+# node_machine_type = "e2-small"
+# node_min_count    = 2
+# node_max_count    = 3
+# use_spot_nodes    = true
+# db_tier           = "db-f1-micro"
+
+
