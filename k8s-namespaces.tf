@@ -6,7 +6,7 @@
 
 locals {
   environments = {
-    production = var.app_namespace          # e.g. "demo-app"
+    production = var.app_namespace # e.g. "demo-app"
     staging    = "${var.app_namespace}-staging"
   }
 }

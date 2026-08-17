@@ -6,6 +6,7 @@ terraform {
   # Create the bucket once, by hand, before the first `terraform init`:
   #   gsutil mb -l us-central1 gs://YOUR_PROJECT_ID-tfstate
   #   gsutil versioning set on gs://YOUR_PROJECT_ID-tfstate
+  # triggerrr
   backend "gcs" {
     bucket = "dev-voice-467508-j1-tfstate"
     prefix = "gke-cloudsql-demo"

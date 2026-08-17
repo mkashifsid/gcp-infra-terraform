@@ -7,9 +7,9 @@ resource "google_iam_workload_identity_pool" "github" {
 }
 
 resource "google_iam_workload_identity_pool_provider" "github" {
-  workload_identity_pool_id         = google_iam_workload_identity_pool.github.workload_identity_pool_id
+  workload_identity_pool_id          = google_iam_workload_identity_pool.github.workload_identity_pool_id
   workload_identity_pool_provider_id = "github-actions-provider"
-  display_name                      = "GitHub Actions OIDC"
+  display_name                       = "GitHub Actions OIDC"
 
   attribute_mapping = {
     "google.subject"       = "assertion.sub"
@@ -49,8 +49,8 @@ resource "google_project_iam_member" "infra_ci_security_admin" {
 
 resource "google_service_account_iam_member" "infra_ci_wif_binding" {
   service_account_id = google_service_account.infra_ci.name
-  role                = "roles/iam.workloadIdentityUser"
-  member              = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository/${var.github_org}/${var.infra_repo_name}"
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository/${var.github_org}/${var.infra_repo_name}"
 }
 
 # --- Service account used by the APP repo's CI/CD (build/push image, deploy to GKE) ---
@@ -75,6 +75,6 @@ resource "google_project_iam_member" "app_ci_gke_developer" {
 
 resource "google_service_account_iam_member" "app_ci_wif_binding" {
   service_account_id = google_service_account.app_ci.name
-  role                = "roles/iam.workloadIdentityUser"
-  member              = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository/${var.github_org}/${var.app_repo_name}"
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository/${var.github_org}/${var.app_repo_name}"
 }
