@@ -21,30 +21,6 @@ variable "cluster_name" {
   default     = "demo-gke"
 }
 
-variable "node_machine_type" {
-  description = "Machine type for GKE nodes. e2-small keeps this cheap."
-  type        = string
-  default     = "e2-small"
-}
-
-variable "node_min_count" {
-  description = "Minimum nodes in the autoscaling node pool"
-  type        = number
-  default     = 2
-}
-
-variable "node_max_count" {
-  description = "Maximum nodes in the autoscaling node pool"
-  type        = number
-  default     = 4
-}
-
-variable "use_spot_nodes" {
-  description = "Use Spot VMs for nodes to cut cost further (fine for a learning sandbox, not for anything you need to stay up)"
-  type        = bool
-  default     = true
-}
-
 variable "db_tier" {
   description = "Cloud SQL machine tier"
   type        = string
