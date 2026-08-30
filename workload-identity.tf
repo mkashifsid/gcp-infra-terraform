@@ -2,7 +2,7 @@
 # no service-account JSON keys stored as GitHub secrets.
 
 resource "google_iam_workload_identity_pool" "github" {
-  workload_identity_pool_id = "github-actions-pool-v2" # bumped after a prior destroy hit the 30-day soft-delete window
+  workload_identity_pool_id = "github-actions-pool"
   display_name              = "GitHub Actions"
 }
 
