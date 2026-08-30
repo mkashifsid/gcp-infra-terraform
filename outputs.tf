@@ -40,3 +40,14 @@ output "infra_ci_service_account_email" {
 output "app_ci_service_account_email" {
   value = google_service_account.app_ci.email
 }
+
+output "argocd_admin_password_command" {
+  description = "Run this after apply to fetch Argo CD's auto-generated admin password"
+  value       = "kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d"
+}
+
+output "argocd_port_forward_command" {
+  description = "Run this to access the Argo CD UI at https://localhost:8080"
+  value       = "kubectl -n argocd port-forward svc/argocd-server 8080:443"
+}
+
